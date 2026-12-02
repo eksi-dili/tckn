@@ -1,0 +1,7 @@
+# tckn kütüphanesinin kullanım örneği:  eksi çalıştır ornek.eksi
+"tckn" kullan
+
+l = ["10000000146", "12345678901", "123", "0123456789a"]
+ldeki her no için:
+    sorun = tckn.sorunu(no)
+    $"{no}: {sorun == "" ise "geçerli" değilse sorun}" yazdır

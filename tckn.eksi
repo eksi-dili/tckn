@@ -1,0 +1,56 @@
+# tckn — T.C. kimlik numarası doğrulama
+# Kullanım:
+#     "github.com/eksi-dili/tckn" kullan
+#     tckn.geçerli_mi("10000000146") yazdır       # doğru
+#     tckn.sorunu("12345678901") yazdır           # "11. hane tutmuyor" (geçerliyse boş metin)
+#
+# Kurallar (Nüfus ve Vatandaşlık İşleri'nin yayımladığı algoritma):
+#   - 11 hane, hepsi rakam, ilk hane 0 değil
+#   - 10. hane = ((1, 3, 5, 7, 9. hanelerin toplamı) × 7 − (2, 4, 6, 8. hanelerin toplamı)) mod 10
+#   - 11. hane = ilk 10 hanenin toplamı mod 10
+# Bu yalnızca biçim denetimidir: numaranın gerçekten birine ait olduğunu göstermez.
+
+tckn_haneler(no: metin) işlevi:
+    l = []
+    0dan 10a kadar her i için:
+        lye sayıya_çevir(no[i]) ekle
+    l döndür
+
+# Geçerliyse boş metin, değilse sorunun açıklaması
+tckn_sorunu(no: metin) işlevi:
+    n = kırp(no)
+    uzunluk(n) != 11 ise:
+        $"11 hane olmalı, {uzunluk(n)} hane var" döndür
+    rakam_mı(n) == yanlış ise:
+        "yalnızca rakam olmalı" döndür
+    n[0] "0"a eşitse:
+        "ilk hane 0 olamaz" döndür
+    h = tckn_haneler(n)
+    tekler = h[0] + h[2] + h[4] + h[6] + h[8]
+    çiftler = h[1] + h[3] + h[5] + h[7]
+    onuncu = ((tekler * 7 - çiftler) % 10 + 10) % 10
+    h[9] != onuncu ise:
+        "10. hane tutmuyor" döndür
+    toplam = 0
+    0dan 9a kadar her i için:
+        toplam += h[i]
+    h[10] != toplam % 10 ise:
+        "11. hane tutmuyor" döndür
+    "" döndür
+
+tckn_geçerli_mi(no: metin) işlevi:
+    tckn_sorunu(no) == "" döndür
+
+test "geçerli numaralar":
+    doğrula(tckn_geçerli_mi("10000000146"))
+    doğrula(tckn_geçerli_mi(" 10000000146 "))
+
+test "uzunluk ve rakam":
+    eşit_olmalı(tckn_sorunu("123"), "11 hane olmalı, 3 hane var")
+    eşit_olmalı(tckn_sorunu("1000000014a"), "yalnızca rakam olmalı")
+    eşit_olmalı(tckn_sorunu("01234567890"), "ilk hane 0 olamaz")
+
+test "denetim haneleri":
+    eşit_olmalı(tckn_sorunu("10000000156"), "10. hane tutmuyor")
+    eşit_olmalı(tckn_sorunu("10000000147"), "11. hane tutmuyor")
+    doğrula(tckn_geçerli_mi("12345678901") == yanlış)

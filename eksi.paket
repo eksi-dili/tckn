@@ -1,0 +1,8 @@
+{
+  "ad": "tckn",
+  "surum": "0.1.0",
+  "aciklama": "T.C. kimlik numarası doğrulama: 11 hane, ilk hane, 10. ve 11. denetim haneleri.",
+  "giris": "tckn.eksi",
+  "lisans": "MIT",
+  "bagimliliklar": {}
+}
